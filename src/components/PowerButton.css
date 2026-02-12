@@ -1,0 +1,105 @@
+.button-zone {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.power-btn {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.power-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--muted-text);
+    transition: color 0.3s;
+}
+
+/* Rings */
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    transition: all 0.5s ease;
+}
+
+.ring-1 {
+    width: 140px;
+    height: 140px;
+}
+
+.ring-2 {
+    width: 180px;
+    height: 180px;
+    border-style: dashed;
+    opacity: 0.3;
+}
+
+/* Active States */
+.power-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.power-btn:active {
+    transform: scale(0.95);
+}
+
+.power-btn.active {
+    background: var(--active-color);
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.4);
+    border-color: transparent;
+}
+
+.power-icon.active {
+    color: #000;
+}
+
+.ring-1.active {
+    border-color: var(--active-color);
+    opacity: 0.5;
+    animation: pulse 2s infinite;
+}
+
+.ring-2.active {
+    border-color: var(--active-color);
+    opacity: 0.2;
+    animation: spin 10s linear infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.2;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}

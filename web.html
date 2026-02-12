@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer History</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #000;
+            line-height: 1.5;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background-color: #fff;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .back-icon {
+            font-size: 24px;
+            color: #000;
+            cursor: pointer;
+        }
+        
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #000;
+        }
+        
+        .search-container {
+            background-color: #fff;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .search-box {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .search-box i {
+            color: #999;
+            font-size: 16px;
+        }
+        
+        .search-box input {
+            border: none;
+            background: none;
+            outline: none;
+            font-size: 16px;
+            width: 100%;
+            color: #000;
+        }
+        
+        .search-box input::placeholder {
+            color: #999;
+        }
+        
+        .transfer-list {
+            background-color: #fff;
+        }
+        
+        .transfer-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .transfer-item:hover {
+            background-color: #fafafa;
+        }
+        
+        .transfer-item:active {
+            background-color: #f0f0f0;
+        }
+        
+        .status-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        .status-delivered {
+            background-color: #e8f5e9;
+        }
+        
+        .status-failed {
+            background-color: #ffebee;
+        }
+        
+        .status-icon i {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .status-delivered i {
+            color: #2e7d32;
+        }
+        
+        .status-failed i {
+            color: #d32f2f;
+        }
+        
+        .fa-check {
+            display: block;
+        }
+        
+        .fa-times {
+            display: block;
+        }
+        
+        .transfer-content {
+            flex-grow: 1;
+            min-width: 0;
+        }
+        
+        .transfer-left {
+            margin-bottom: 4px;
+        }
+        
+        .recipient-name {
+            font-weight: 600;
+            font-size: 17px;
+            color: #000;
+            margin-bottom: 2px;
+        }
+        
+        .transfer-status {
+            font-size: 15px;
+            color: #666;
+        }
+        
+        .transfer-right {
+            text-align: right;
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+        
+        .transfer-amount {
+            font-weight: 600;
+            font-size: 17px;
+            color: #000;
+            margin-bottom: 2px;
+            white-space: nowrap;
+        }
+        
+        .transfer-date {
+            font-size: 15px;
+            color: #666;
+            white-space: nowrap;
+        }
+        
+        @media (max-width: 600px) {
+            .transfer-item {
+                padding: 14px 16px;
+            }
+            
+            .recipient-name {
+                font-size: 16px;
+            }
+            
+            .transfer-amount {
+                font-size: 16px;
+            }
+            
+            .transfer-status,
+            .transfer-date {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <i class="fas fa-arrow-left back-icon"></i>
+        <h1>Transfer History</h1>
+    </div>
+    
+    <div class="search-container">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search by recipient name" id="searchInput">
+        </div>
+    </div>
+    
+    <div class="transfer-list" id="transferList">
+ 
+        <div class="transfer-item">
+            <div class="status-icon status-delivered">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="transfer-content">
+                <div class="transfer-left">
+                    <div class="recipient-name">Jason Williams</div>
+                    <div class="transfer-status">Delivered</div>
+                </div>
+            </div>
+            <div class="transfer-right">
+                <div class="transfer-amount">AED 760.00</div>
+                <div class="transfer-date">4 days ago</div>
+            </div>
+        </div>
+        
+
+        <div class="transfer-item">
+            <div class="status-icon status-delivered">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="transfer-content">
+                <div class="transfer-left">
+                    <div class="recipient-name">Jason Williams</div>
+                    <div class="transfer-status">Delivered</div>
+                </div>
+            </div>
+            <div class="transfer-right">
+                <div class="transfer-amount">AED 1,140.00</div>
+                <div class="transfer-date">4 days ago</div>
+            </div>
+        </div>
+        
+
+        <div class="transfer-item">
+            <div class="status-icon status-delivered">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="transfer-content">
+                <div class="transfer-left">
+                    <div class="recipient-name">Jason Williams</div>
+                    <div class="transfer-status">Delivered</div>
+                </div>
+            </div>
+            <div class="transfer-right">
+                <div class="transfer-amount">AED 199.00</div>
+                <div class="transfer-date">4 days ago</div>
+            </div>
+        </div>
+        
+  
+        <div class="transfer-item">
+            <div class="status-icon status-delivered">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="transfer-content">
+                <div class="transfer-left">
+                    <div class="recipient-name">Jason Williams</div>
+                    <div class="transfer-status">Delivered</div>
+                </div>
+            </div>
+            <div class="transfer-right">
+                <div class="transfer-amount">AED 1,515.00</div>
+                <div class="transfer-date">4 days ago</div>
+            </div>
+        </div>
+        
+
+        <div class="transfer-item">
+            <div class="status-icon status-delivered">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="transfer-content">
+                <div class="transfer-left">
+                    <div class="recipient-name">Jason Williams</div>
+                    <div class="transfer-status">Delivered</div>
+                </div>
+            </div>
+            <div class="transfer-right">
+                <div class="transfer-amount">AED 1,810.00</div>
+                <div class="transfer-date">5 days ago</div>
+            </div>
+        </div>
+        
+    
+        <div class="transfer-item">
+            <div class="status-icon status-delivered">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="transfer-content">
+                <div class="transfer-left">
+                    <div class="recipient-name">Jason Williams</div>
+                    <div class="transfer-status">Delivered</div>
+                </div>
+            </div>
+            <div class="transfer-right">
+                <div class="transfer-amount">AED 500.00</div>
+                <div class="transfer-date">November 9, 2025</div>
+            </div>
+        </div>
+        
+
+        <div class="transfer-item">
+            <div class="status-icon status-delivered">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="transfer-content">
+                <div class="transfer-left">
+                    <div class="recipient-name">Jason Williams</div>
+                    <div class="transfer-status">Delivered</div>
+                </div>
+            </div>
+            <div class="transfer-right">
+                <div class="transfer-amount">AED 320.00</div>
+                <div class="transfer-date">November 6, 2025</div>
+            </div>
+        </div>
+        
+       
+        <div class="transfer-item">
+            <div class="status-icon status-delivered">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="transfer-content">
+                <div class="transfer-left">
+                    <div class="recipient-name">Jason Williams</div>
+                    <div class="transfer-status">Delivered</div>
+                </div>
+            </div>
+            <div class="transfer-right">
+                <div class="transfer-amount">AED 520.00</div>
+                <div class="transfer-date">November 2, 2025</div>
+            </div>
+        </div>
+        
+
+        <div class="transfer-item">
+            <div class="status-icon status-delivered">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="transfer-content">
+                <div class="transfer-left">
+                    <div class="recipient-name">Jason Williams</div>
+                    <div class="transfer-status">Delivered</div>
+                </div>
+            </div>
+            <div class="transfer-right">
+                <div class="transfer-amount">AED 450.00</div>
+                <div class="transfer-date">October 29, 2025</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        const searchInput = document.getElementById('searchInput');
+        const transferItems = document.querySelectorAll('.transfer-item');
+        
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            transferItems.forEach(item => {
+                const recipientName = item.querySelector('.recipient-name').textContent.toLowerCase();
+                const transferStatus = item.querySelector('.transfer-status').textContent.toLowerCase();
+                const transferAmount = item.querySelector('.transfer-amount').textContent.toLowerCase();
+                const transferDate = item.querySelector('.transfer-date').textContent.toLowerCase();
+                
+                if (recipientName.includes(searchTerm) || 
+                    transferStatus.includes(searchTerm) || 
+                    transferAmount.includes(searchTerm) ||
+                    transferDate.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+        
+      
+        document.querySelector('.back-icon').addEventListener('click', function() {
+            console.log('Back button clicked');
+           
+        });
+        
+      
+        transferItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const recipient = this.querySelector('.recipient-name').textContent;
+                const amount = this.querySelector('.transfer-amount').textContent;
+                const status = this.querySelector('.transfer-status').textContent;
+                console.log(`Selected: ${recipient}, Amount: ${amount}, Status: ${status}`);
+            });
+        });
+    </script>
+</body>
+</html>

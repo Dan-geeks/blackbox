@@ -1,0 +1,125 @@
+.bottom-sheet {
+    background: rgba(10, 15, 25, 0.8);
+    border-top: 1px solid var(--border-color);
+    padding: 1rem 1.5rem 2rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.bottom-sheet:hover {
+    background: rgba(10, 15, 25, 1);
+}
+
+.sheet-handle {
+    width: 40px;
+    height: 4px;
+    background: var(--muted-text);
+    border-radius: 2px;
+    margin: 0 auto 15px;
+    opacity: 0.5;
+}
+
+.current-server {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.flag-icon {
+    font-size: 1.5rem;
+    margin-right: 12px;
+}
+
+.server-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.server-title {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.server-ping {
+    font-size: 0.8rem;
+    color: var(--active-color);
+}
+
+.chevron {
+    color: var(--muted-text);
+    transition: transform 0.3s;
+}
+
+/* Modal */
+.server-modal {
+    position: absolute;
+    bottom: -100%;
+    /* Hidden */
+    left: 0;
+    width: 100%;
+    height: 80%;
+    background: var(--modal-bg);
+    backdrop-filter: blur(40px);
+    border-radius: 35px 35px 0 0;
+    transition: bottom 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    box-sizing: border-box;
+}
+
+.server-modal.open {
+    bottom: 0;
+}
+
+.modal-header {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--muted-text);
+    cursor: pointer;
+}
+
+.server-list {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.server-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+}
+
+.server-item:hover .server-name {
+    color: var(--primary-accent);
+}
+
+.server-item .ping-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    margin-left: auto;
+    margin-right: 8px;
+}
+
+.server-item .ping-val {
+    font-size: 0.8rem;
+    color: var(--muted-text);
+    width: 40px;
+    text-align: right;
+}
